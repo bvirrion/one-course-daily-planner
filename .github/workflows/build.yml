@@ -25,6 +25,9 @@ jobs:
 
   build:
     needs: test
+    # tauri-action creates the draft release on a v* tag.
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:

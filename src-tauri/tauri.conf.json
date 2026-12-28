@@ -34,7 +34,13 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "resources": {
+      "../LICENSE": "licenses/LICENSE.txt",
+      "../src/app/styles/fonts/OFL-fraunces.txt": "licenses/OFL-fraunces.txt",
+      "../src/app/styles/fonts/OFL-karla.txt": "licenses/OFL-karla.txt",
+      "../src/app/styles/fonts/OFL-montserrat.txt": "licenses/OFL-montserrat.txt"
+    }
   },
   "plugins": {}
 }

@@ -1,11 +1,72 @@
-# Daily Planner
+# One Course Daily Planner
 
-A text-file-first daily planner with Jira-like ergonomics. The source of
-truth is a plain `planning.txt` you can read and edit anywhere; the app
-(Tauri 2 + Vue 3) renders it, lets you add / finish / move tasks with one
-click or one shortcut, rolls unfinished work to the next working day,
-starts new weeks, and exports to CSV / XLSX. Several files can be open at
-once, one tab each.
+<p align="center">
+  <a href="https://one-course.com">
+    <img src="assets/one-course-logo.svg" alt="One Course — one-course.com" width="420">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/bvirrion/one-course-daily-planner/releases/latest"><img src="https://img.shields.io/github/v/release/bvirrion/one-course-daily-planner?label=latest%20release" alt="Latest release"></a>
+  <a href="https://github.com/bvirrion/one-course-daily-planner/releases"><img src="https://img.shields.io/github/downloads/bvirrion/one-course-daily-planner/total?label=downloads" alt="Downloads"></a>
+  <a href="https://github.com/bvirrion/one-course-daily-planner/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/bvirrion/one-course-daily-planner/build.yml?branch=main&label=build" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bvirrion/one-course-daily-planner" alt="MIT license"></a>
+</p>
+
+*The One Course Daily Planner to Rule Them All.*
+
+> **One Course Daily Planner** is part of the **One Course** project — one
+> coherent course covering each subject from kindergarten to the end of the
+> bachelor's degree. Discover the whole project at
+> **[one-course.com](https://one-course.com)**, and see its free books:
+> [Math](https://github.com/bvirrion/one-math-book),
+> [Physics](https://github.com/bvirrion/one-physics-book),
+> [Chemistry](https://github.com/bvirrion/one-chemistry-book),
+> [Biology](https://github.com/bvirrion/one-biology-book),
+> [Earth and Space Sciences](https://github.com/bvirrion/one-earth-and-space-sciences-book),
+> [Computer Science](https://github.com/bvirrion/one-computer-science-book),
+> [Artificial Intelligence](https://github.com/bvirrion/one-artificial-intelligence-book),
+> [Economics](https://github.com/bvirrion/one-economics-book),
+> [Quantitative Finance](https://github.com/bvirrion/one-quant-book),
+> [World History](https://github.com/bvirrion/one-world-history-book) and
+> [Careers](https://github.com/bvirrion/one-career-book).
+
+A **free, open-source daily planner** for Windows and Linux that keeps your
+whole plan in **one plain text file**. Write your tasks as you would in a
+notepad; the app (Tauri 2 + Vue 3) reads the same file and adds what a
+notepad lacks:
+
+- **your file stays yours**: `planning.txt` can be read and edited in any
+  editor, and lines the app did not touch are kept byte for byte;
+- **text or view**: edit the file directly, or see one day as a task list
+  beside its timeline;
+- **quick to update**: finish, move or prioritise tasks with one click or one
+  shortcut, and roll unfinished work over to the next working day;
+- **Suggest my day**: lay out the day's tasks on your working hours, with an
+  optional ordering by Grok if you add your own xAI API key;
+- **recurring events, several files, export** to CSV and Excel, and links to
+  Jira issues.
+
+There is no account to create. Your files stay on your computer; the app
+sends a day's tasks to xAI only if you turn Grok on.
+
+## Download
+
+Get the installer from the
+**[latest release](https://github.com/bvirrion/one-course-daily-planner/releases/latest)**:
+
+| System | File |
+|---|---|
+| **Windows 10 / 11** | `…-setup.exe` (or the `.msi`) |
+| **Linux**, Debian / Ubuntu | `….deb` |
+| **Linux**, other distributions | `….AppImage` |
+
+The installers are not signed, so Windows may show a SmartScreen warning the
+first time. There is no macOS build. You can also
+[build the app yourself](#building-executables).
+
+Found a bug, or missing something?
+[Open an issue](https://github.com/bvirrion/one-course-daily-planner/issues).
 
 ## The file format
 
@@ -279,9 +340,23 @@ The script copies the sources to `%USERPROFILE%\dev\one-course-daily-planner`
 `pnpm install` and `pnpm tauri build`, and prints the paths of the `.msi`
 and `-setup.exe` in `src-tauri\target\release\bundle\`.
 
-GitHub Actions (`.github/workflows/build.yml`) also builds Windows and
-Linux installers on every push and attaches them as artifacts; a `v*` tag
-produces a draft release.
+GitHub Actions (`.github/workflows/build.yml`) also builds the Windows and
+Linux installers on every push to `main` and attaches them to the run.
+
+## Publishing a release
+
+1. Set the new version in `src-tauri/tauri.conf.json`, `package.json` and
+   `src-tauri/Cargo.toml`. The release is named after the one in
+   `tauri.conf.json`, so the tag must match it.
+2. Commit and push, then push the tag:
+
+   ```sh
+   git tag v0.5.0
+   git push origin v0.5.0
+   ```
+
+3. The workflow builds the installers and puts them in a **draft** release.
+   Check it on the Releases page, then publish it.
 
 ## Layout
 
@@ -295,6 +370,18 @@ src-tauri/      Rust: atomic writes, backups, file watcher (notify), plugins
 `src/core` and `src/app` never import Tauri directly, so the same UI can
 later be served as a website with an HTTP-backed `PlanningStore`.
 
+## Contributing
+
+Contributions are welcome: bug reports, fixes and new features. For anything
+large, please [open an issue](https://github.com/bvirrion/one-course-daily-planner/issues) first. Before a pull request, run
+`pnpm typecheck` and `pnpm test`, and update this README when the behaviour
+changes. Contributions are accepted under the MIT license.
+
+## Contributors
+
+- Benjamin Virrion
+- Claude (Anthropic)
+
 ## License
 
 The code is under the MIT license: see [`LICENSE`](LICENSE). Two things are
@@ -304,5 +391,5 @@ not covered by it:
   under the SIL Open Font License 1.1; the `OFL-*.txt` files next to them hold
   their copyright notices and the license.
 - **Name and logo**: the "One Course" name and the rosette logo
-  (`src/app/assets/logo-mark.svg`, `src-tauri/icons/`) are not licensed. If
+  (`assets/`, `src/app/assets/`, `src-tauri/icons/`) are not licensed. If
   you publish your own version, please use another name and icon.
